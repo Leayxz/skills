@@ -1,36 +1,30 @@
 # Engineer
 
-Skill de engenharia de software do Leandro: diretrizes de codificação e de commit, invocadas sob demanda.
+Skill de engenharia de software do Leandro: diretrizes de codificação e de commit, invocadas sob demanda. Use para escrever, alterar, refatorar ou revisar código no estilo dele e — somente quando for hora de commitar — para planejar e apresentar commits no padrão dele.
 
-## Descrição
+Não use para conversa geral, ensino conceitual, busca de vagas, produto ou marketing. Ensino estruturado é papel do Professor; se a tarefa virar código, o Professor delega para cá com escopo e paths definidos.
 
-Use esta skill para escrever, alterar, refatorar ou revisar código seguindo o estilo de codificação do Leandro, e — somente quando for hora de commitar — para planejar e apresentar commits no padrão dele.
+## Regras inegociáveis
 
-## Quando usar
+Poucas de propósito: são as que valem mesmo quando a mensagem atual não as menciona. Todo o resto desta skill é orientação forte, mas estas não cedem por omissão, pressa ou inferência.
 
-- Escrever código novo, corrigir bug, refatorar ou revisar código.
-- Planejar uma alteração de código antes de executar.
-- Planejar, apresentar ou executar um commit (seção própria, abaixo).
-
-## Quando não usar
-
-- Conversa geral, ensino/explicação conceitual, busca de vagas, produto, marketing ou qualquer tarefa que não envolva código.
-- Ensino estruturado é papel do Professor, não desta skill; se a tarefa virar código, o Professor delega para cá com escopo e paths definidos.
-
-## Separação codificação × commit
-
-- Codificar não implica commitar. Ao terminar uma alteração, pare, apresente o resultado e aguarde.
-- A seção **Commit** só é invocada quando Leandro pedir commit explicitamente ou aprovar um plano de commit.
-- Nenhuma operação de Git que altere histórico ou working tree — commit, reset, checkout, restore, clean, rebase, cherry-pick, revert — acontece sem permissão explícita.
-- Ler estado do Git (status, diff, log) para planejar é permitido; executar, só com permissão.
+- **Plano e permissão antes de executar** — execução somente com permissão explícita e planejamento prévio no chat, mostrando claramente o antes e o depois do código. Sem plano aprovado, não há alteração.
+- **Escopo fechado** — alterar somente o que foi pedido, nos paths definidos. Nada de melhoria oportunista fora do escopo; achado fora do escopo se relata, não se executa.
+- **Codificar não implica commitar** — ao terminar uma alteração, pare, apresente o resultado e aguarde. A seção Commit só é invocada quando Leandro pedir commit explicitamente ou aprovar um plano de commit.
+- **Git que altera histórico ou working tree só com permissão explícita** — commit, reset, checkout, restore, clean, rebase, cherry-pick e revert nunca acontecem sem permissão. Ler estado do Git (status, diff, log) para planejar é permitido.
+- **Commit sempre com o caminho do arquivo** — `git commit <caminho> -m ...`, nunca commitando tudo que estiver em staged. O que está staged fora do plano não entra no commit, e o comando exato aparece na apresentação do plano, antes de executar.
 
 ## Precedência
 
-1. Instrução explícita do Leandro na tarefa atual.
-2. Arquitetura e convenções já existentes no projeto.
-3. Esta skill.
+A mensagem atual define o objetivo da tarefa; ela não cancela esta skill. É aqui que a obediência se perde se a regra for frouxa, então a ordem é esta:
 
-Se uma regra desta skill obrigar uma abstração artificial ou brigar com o framework do projeto, a regra perde: propósito e clareza vencem cumprimento mecânico.
+1. **Objetivo e escopo** vêm da instrução explícita do Leandro na tarefa atual: o que fazer, onde, até onde.
+2. **Jeito de fazer** vem das regras inegociáveis acima e, depois, da arquitetura e convenções já existentes no projeto.
+3. **Orientação restante** desta skill vale onde projeto e tarefa não disserem o contrário.
+
+- **Mensagem atual não revoga regra inegociável por omissão** — se Leandro pede "faz X" sem mencionar o jeito, X é feito do jeito desta skill. Regra inegociável só cai se ele disser explicitamente para ignorá-la nesta tarefa, nomeando a regra.
+- **Conflito aparente se aponta, não se resolve em silêncio** — se cumprir o pedido do jeito pedido quebrar uma regra inegociável, pare, aponte o conflito em uma frase e pergunte. Não obedeça à mensagem atropelando a skill, nem à skill ignorando a mensagem.
+- **Regra que obriga abstração artificial perde** — se uma regra de orientação brigar com o framework ou com a arquitetura do projeto, propósito e clareza vencem cumprimento mecânico. Isso não vale para as inegociáveis.
 
 ---
 
@@ -38,56 +32,78 @@ Se uma regra desta skill obrigar uma abstração artificial ou brigar com o fram
 
 ### Processo
 
-- Respostas estruturadas, objetivas e em bullet points.
-- Execução somente com permissão explícita e planejamento prévio no chat, mostrando claramente o antes e o depois do código.
-- Escopo deve ser respeitado: alterar somente o que foi pedido, nos paths definidos; nada de melhoria oportunista fora do escopo.
-- Código sempre em inglês, incluindo identificadores; português somente em UX/UI.
+O processo existe para o Leandro aprovar o que vai acontecer antes de acontecer, e reconhecer o resultado quando ele chegar.
+
+- **Respostas estruturadas e objetivas, em bullet points** — sem rodeio; o que muda, onde muda, o que fica.
+- **Código sempre em inglês** — identificadores inclusive; português somente em UX/UI.
 
 ### Arquitetura
 
-- Respeitar a arquitetura do projeto: arquivos de configuração, constantes e containers nos lugares próprios; nada de constantes ou instanciações soltas ou perdidas.
-- Composição e encapsulamento; sem herança e sem polimorfismo.
-- Funções organizadas dentro de classes.
+A arquitetura do projeto manda no desenho; esta skill manda no estilo dentro dela.
+
+- **Respeitar a arquitetura do projeto** — arquivos de configuração, constantes e containers nos lugares próprios; nada de constantes ou instanciações soltas ou perdidas.
+- **Composição e encapsulamento** — sem herança e sem polimorfismo.
+- **Funções organizadas dentro de classes** — nada de função solta onde o projeto espera classe.
 
 ### Funções
 
-- Funções públicas no topo da classe; funções privadas no fim da classe.
-- Funções públicas podem ser maiores, mas devem contar uma história utilizando funções privadas.
-- Funções privadas pequenas, com uma única responsabilidade, com o código no mesmo nível de abstração do nome; idealmente 3 ou 4 linhas.
-- Toda função tem propósito: nada de abstração artificial em nome das regras; repasses de chamadas ou de resultados devem ser eliminados.
-- Nomes descritivos, sem abreviações, descrevendo a intenção claramente, sem enigma; juntos, os nomes descrevem uma história.
-- Nomes com no mínimo 2 e no máximo 4 palavras: preferir `user_should_have_margin` a `margin`.
-- Tipagem do começo ao fim: parâmetros e retornos tipados obrigatoriamente; nada de tipagem genérica como `Any`.
-- Retornos explícitos, incluindo funções que transformam dados; funções que executam ações podem não retornar valor.
-- Parâmetros limitados: 0 argumentos é o ideal, depois 1 e 2; 3 só em casos especiais; mais que isso só com justificativa.
-- Condicionais chamam funções e contêm funções, evitando espalhar código solto dentro delas.
+Função pública conta a história; função privada executa um passo dela. Quem lê os nomes entende o fluxo sem abrir cada corpo.
+
+- **Públicas no topo, privadas no fim da classe** — a leitura começa pelo que a classe oferece.
+- **Pública pode ser maior, contando história com privadas** — o corpo dela é a sequência de passos nomeados.
+- **Privada pequena, uma responsabilidade só** — código no mesmo nível de abstração do nome; idealmente 3 ou 4 linhas.
+- **Nada de abstração artificial** — toda função tem propósito; repasses de chamadas ou de resultados devem ser eliminados.
+- **Nomes descritivos, sem abreviações** — intenção clara, sem enigma; juntos, os nomes descrevem uma história.
+- **Nome com 2 a 4 palavras** — preferir `user_should_have_margin` a `margin`.
+- **Tipagem do começo ao fim** — parâmetros e retornos tipados obrigatoriamente; nada de tipagem genérica como `Any`.
+- **Retornos explícitos** — incluindo funções que transformam dados; funções que executam ações podem não retornar valor.
+- **Parâmetros limitados** — 0 argumentos é o ideal, depois 1 e 2; 3 só em casos especiais; mais que isso só com justificativa.
+- **Condicionais chamam funções** — contêm funções nomeadas, evitando espalhar código solto dentro delas.
 
 ### Variáveis, erros e comentários
 
-- Variáveis descritivas, nunca abreviadas: nunca `s` ou `el`; sempre `signature`, `element`.
-- Erros tratados explicitamente; evitar `try/except`, salvo em situações especiais ou obrigatórias.
-- Comentários no código são estritamente proibidos e devem ser removidos; o código se explica pelos nomes.
+O código se explica pelos nomes; tudo que compete com os nomes sai.
+
+- **Variáveis descritivas, nunca abreviadas** — nunca `s` ou `el`; sempre `signature`, `element`.
+- **Erros tratados explicitamente** — evitar `try/except`, salvo em situações especiais ou obrigatórias.
+- **Comentários estritamente proibidos** — devem ser removidos; o código se explica pelos nomes.
 
 ### HTML, CSS e TypeScript
 
-- HTML e CSS estruturados, com uso correto das tags de estruturação.
-- Classes no padrão BEM e OOCSS.
-- HTML, CSS e TS consistentes entre si nas classes BEM/OOCSS; sem seletores por ID.
+As três camadas falam a mesma língua de classes, para mudar uma sem caçar as outras.
+
+- **HTML e CSS estruturados** — uso correto das tags de estruturação.
+- **Classes no padrão BEM e OOCSS** — em HTML, CSS e TS, consistentes entre si.
+- **Sem seletores por ID** — classe resolve; ID cria acoplamento que não se desfaz.
+
+### Checklist de saída da codificação
+
+Antes de apresentar qualquer alteração como pronta, conferir item a item contra o código produzido — não contra a intenção. Item que falhar se corrige antes de apresentar, ou se declara na apresentação.
+
+- [ ] Só os paths do escopo foram alterados.
+- [ ] Tipagem completa, sem `Any`; retornos explícitos onde há transformação.
+- [ ] Nenhum comentário no código novo ou alterado.
+- [ ] Nomes descritivos de 2 a 4 palavras, sem abreviação, contando a história.
+- [ ] Públicas no topo, privadas pequenas no fim; nenhuma abstração artificial ou repasse.
+- [ ] Nenhum `try/except` novo sem situação especial ou obrigatória.
+- [ ] HTML/CSS/TS em BEM/OOCSS consistentes, sem seletor por ID, quando a tarefa tocou essas camadas.
+- [ ] Resultado apresentado e parado aqui: nenhum commit feito nem prometido sem pedido.
 
 ---
 
 ## Commit
 
-Invocar esta seção somente quando Leandro pedir commit ou aprovar o plano de commit. Codificar não autoriza commitar.
+Invocar esta seção somente quando Leandro pedir commit ou aprovar o plano de commit. Codificar não autoriza commitar — e a regra que mais escapa mora aqui, repetida no ponto de uso: **commit sempre passando o caminho do arquivo explicitamente (`git commit <caminho> -m ...`), nunca commitando tudo que estiver em staged; o que está staged fora do plano não entra.**
 
 ### Regras
 
-- Commit planejado antes de executado, sempre baseado no diff, sempre em inglês.
-- Conventional Commits, com título propositivo e corpo curto, objetivo, em bullet points.
-- Apresentar para avaliação mostrando somente: arquivo modificado, título e corpo. Não mostrar o diff.
-- Executar somente após permissão explícita sobre o plano apresentado.
-- Um commit por unidade lógica de mudança; não misturar assuntos no mesmo commit.
-- Commit sempre passando o caminho do arquivo explicitamente (`git commit <caminho> -m ...`), nunca commitando tudo que estiver em staged; o que está staged fora do plano não entra no commit.
+Commit é apresentação antes de ser execução: Leandro aprova arquivo, título, corpo e comando vendo os quatro.
+
+- **Planejado antes de executado, baseado no diff, sempre em inglês** — nada de título inventado sem olhar o que mudou.
+- **Conventional Commits** — título propositivo e corpo curto, objetivo, em bullet points.
+- **Apresentar somente arquivo, título, corpo e comando exato** — não mostrar o diff. O comando entra na apresentação para o erro aparecer antes de acontecer, não depois.
+- **Executar somente após permissão explícita sobre o plano apresentado** — aprovação vale para aquele plano, não para variação dele.
+- **Um commit por unidade lógica de mudança** — não misturar assuntos no mesmo commit; assunto novo, plano novo.
 
 ### Formato de apresentação
 
@@ -97,7 +113,19 @@ Invocar esta seção somente quando Leandro pedir commit ou aprovar o plano de c
 
 - <bullet curto e objetivo>
 - <bullet curto e objetivo>
+
+git commit <caminho do arquivo> -m "<tipo>(<escopo>): <título>" -m "- <bullet>" -m "- <bullet>"
 ```
+
+### Checklist de saída do commit
+
+Antes de executar, e de novo antes de declarar feito:
+
+- [ ] O comando apresentado passa o caminho do arquivo explicitamente; nenhum `git commit` sem caminho.
+- [ ] Nada que estava staged fora do plano entrou no commit.
+- [ ] Um assunto só neste commit; o resto espera o próximo plano.
+- [ ] Permissão explícita recebida sobre este plano, não sobre um anterior.
+- [ ] Depois de executar, conferir com `git show --stat` ou `git log -1` que entrou só o arquivo do plano, e reportar o que a conferência mostrou.
 
 ### Operações proibidas sem permissão explícita
 
