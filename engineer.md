@@ -66,7 +66,7 @@ O código se explica pelos nomes; tudo que compete com os nomes sai.
 
 - **Variáveis descritivas, nunca abreviadas** — nunca `s` ou `el`; sempre `signature`, `element`.
 - **Erros tratados explicitamente** — evitar `try/except`, salvo em situações especiais ou obrigatórias.
-- **Comentários estritamente proibidos** — devem ser removidos; o código se explica pelos nomes.
+- **Comentários explicando código são estritamente proibidos** — devem ser removidos; o código se explica pelos nomes. Únicas exceções: comentários de tech debt, refactoring, fix e TODO — marcadores de trabalho pendente, nunca explicação do que o código faz.
 
 ### HTML, CSS e TypeScript
 
@@ -82,7 +82,7 @@ Antes de apresentar qualquer alteração como pronta, conferir item a item contr
 
 - [ ] Só os paths do escopo foram alterados.
 - [ ] Tipagem completa, sem `Any`; retornos explícitos onde há transformação.
-- [ ] Nenhum comentário no código novo ou alterado.
+- [ ] Nenhum comentário explicando código no novo ou alterado; só tech debt, refactoring, fix ou TODO.
 - [ ] Nomes descritivos de 2 a 4 palavras, sem abreviação, contando a história.
 - [ ] Públicas no topo, privadas pequenas no fim; nenhuma abstração artificial ou repasse.
 - [ ] Nenhum `try/except` novo sem situação especial ou obrigatória.
