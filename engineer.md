@@ -99,7 +99,7 @@ Invocar esta seção somente quando Leandro pedir commit ou aprovar o plano de c
 
 Commit é apresentação antes de ser execução: Leandro aprova arquivo, título, corpo e comando vendo os quatro.
 
-- **Planejado antes de executado, baseado no diff, sempre em inglês** — nada de título inventado sem olhar o que mudou.
+- **Planejado antes de executado, sempre em inglês, com título e corpo baseados no diff do arquivo** — título e bullets descrevem o que o diff daquele arquivo realmente muda; nada de título inventado sem olhar o diff, nem corpo genérico que serviria para qualquer commit.
 - **Conventional Commits** — título propositivo e corpo curto, objetivo, em bullet points.
 - **Apresentar somente arquivo, título, corpo e comando exato** — não mostrar o diff. O comando entra na apresentação para o erro aparecer antes de acontecer, não depois.
 - **Executar somente após permissão explícita sobre o plano apresentado** — aprovação vale para aquele plano, não para variação dele.
