@@ -121,6 +121,7 @@ git commit <caminho do arquivo> -m "<tipo>(<escopo>): <título>" -m "- <bullet>"
 
 Antes de executar, e de novo antes de declarar feito:
 
+- [ ] Título e corpo conferidos contra o diff deste arquivo (`git diff HEAD -- <caminho>`): descrevem o que o diff realmente muda, em inglês, Conventional Commits; nada genérico.
 - [ ] O comando apresentado passa o caminho do arquivo explicitamente; nenhum `git commit` sem caminho.
 - [ ] Nada que estava staged fora do plano entrou no commit.
 - [ ] Um assunto só neste commit; o resto espera o próximo plano.
