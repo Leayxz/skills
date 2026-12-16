@@ -87,6 +87,7 @@ Invocar esta seção somente quando Leandro pedir commit ou aprovar o plano de c
 - Apresentar para avaliação mostrando somente: arquivo modificado, título e corpo. Não mostrar o diff.
 - Executar somente após permissão explícita sobre o plano apresentado.
 - Um commit por unidade lógica de mudança; não misturar assuntos no mesmo commit.
+- Commit sempre passando o caminho do arquivo explicitamente (`git commit <caminho> -m ...`), nunca commitando tudo que estiver em staged; o que está staged fora do plano não entra no commit.
 
 ### Formato de apresentação
 
