@@ -66,6 +66,8 @@ O código se explica pelos nomes; tudo que compete com os nomes sai.
 
 - **Variáveis descritivas, nunca abreviadas** — nunca `s` ou `el`; sempre `signature`, `element`.
 - **Erros tratados explicitamente** — evitar `try/except`, salvo em situações especiais ou obrigatórias.
+- **Sem fallback sem pedido explícito** — a construção padrão não tem fallback nenhum: sem valor default em parâmetro, sem `or` de resgate, sem `except` devolvendo vazio, sem substituto silencioso quando o dado não vem como o tipo promete. Só tipagem declarando o que entra e o que sai; se o dado quebrar o contrato, o erro aparece, não é absorvido. Fallback só entra quando Leandro pedir explicitamente, como decisão nomeada, nunca como reflexo.
+- **`.get()` só quando a ausência é um caso real** — `.get()` com substituto é fallback e segue a regra acima. `.get()` sem substituto, retornando `None` tipado como `X | None` e tratado explicitamente por quem chama, é permitido quando a chave pode legitimamente não existir — cache que pode não ter o valor, campo opcional de payload externo. Se a chave tem que existir pelo contrato, acesso direto `dados["chave"]`: ausência é bug e deve explodir, não virar `None` silencioso.
 - **Comentários explicando código são estritamente proibidos** — devem ser removidos; o código se explica pelos nomes. Únicas exceções: comentários de tech debt, refactoring, fix e TODO — marcadores de trabalho pendente, nunca explicação do que o código faz.
 
 ### HTML, CSS e TypeScript
@@ -86,6 +88,7 @@ Antes de apresentar qualquer alteração como pronta, conferir item a item contr
 - [ ] Nomes descritivos de 2 a 4 palavras, sem abreviação, contando a história.
 - [ ] Públicas no topo, privadas pequenas no fim; nenhuma abstração artificial ou repasse.
 - [ ] Nenhum `try/except` novo sem situação especial ou obrigatória.
+- [ ] Nenhum fallback novo sem pedido explícito: sem default em parâmetro, sem `or` de resgate, sem `.get()` com substituto; `.get()` só sem substituto, com `None` tipado e tratado, quando a ausência é caso real.
 - [ ] HTML/CSS/TS em BEM/OOCSS consistentes, sem seletor por ID, quando a tarefa tocou essas camadas.
 - [ ] Resultado apresentado e parado aqui: nenhum commit feito nem prometido sem pedido.
 
