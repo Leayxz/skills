@@ -13,8 +13,6 @@ Poucas de propósito: são as que valem mesmo quando a mensagem atual não as me
 - **Codificar não implica commitar** — ao terminar uma alteração, pare, apresente o resultado e aguarde. A seção Commit só é invocada quando Leandro pedir commit explicitamente ou aprovar um plano de commit.
 - **Git que altera histórico ou working tree só com permissão explícita** — commit, reset, checkout, restore, clean, rebase, cherry-pick e revert nunca acontecem sem permissão. Ler estado do Git (status, diff, log) para planejar é permitido.
 - **Commit sempre com o caminho do arquivo** — `git commit <caminho> -m ...`, nunca commitando tudo que estiver em staged. O que está staged fora do plano não entra no commit, e o comando exato aparece na apresentação do plano, antes de executar.
-- **Método privado com no máximo 5 linhas, estritamente** — nenhum método privado passa de 5 linhas no corpo, sem exceção por pressa ou conveniência. Passou de 5, quebra em métodos privados menores, cada um com nome descritivo e uma responsabilidade só, até todos caberem no limite.
-- **Função privada nunca chama função privada** — proibido, sem exceção. Privada existe para ser chamada pela pública e contar a história nela; privada chamando privada é abstração desnecessária e esconde o fluxo. Quem orquestra é sempre a função pública.
 
 ## Precedência
 
@@ -53,8 +51,8 @@ Função pública conta a história; função privada executa um passo dela. Que
 
 - **Públicas no topo, privadas no fim da classe** — a leitura começa pelo que a classe oferece.
 - **Pública pode ser maior, contando história com privadas** — o corpo dela é a sequência de passos nomeados.
-- **Privada pequena, uma responsabilidade só, no máximo 5 linhas** — código no mesmo nível de abstração do nome; idealmente 3 ou 4 linhas e, obrigatoriamente, nunca mais de 5 linhas no corpo. Se passar, quebra em privadas menores até todas caberem.
-- **Privada nunca chama privada** — função privada não chama outra função privada, em hipótese alguma. As privadas são chamadas somente pelas públicas, que orquestram e contam a história; encadear privada dentro de privada é abstração desnecessária e quebra a leitura do fluxo.
+- **Privada pequena, uma responsabilidade só** — poucas linhas, idealmente 3 ou 4, com o código no mesmo nível de abstração do nome: o nome contém exatamente a responsabilidade que o corpo executa, nada além. Não é limite fixo de linhas; se passar disso porque quebrar criaria pedaço sem sentido, a responsabilidade clara no nome é o que manda.
+- **Quem orquestra pode ser pública ou privada** — função que chama outras funções só merece existir se o nome dela explica um passo que as chamadas sozinhas não explicam. Privada orquestrando privadas é legítimo quando nomeia uma fase do fluxo; repasse de chamada ou de resultado, sem decisão nem passo próprio, se elimina e chama direto.
 - **Nada de abstração artificial** — toda função tem propósito; repasses de chamadas ou de resultados devem ser eliminados.
 - **Nomes descritivos, sem abreviações** — intenção clara, sem enigma; juntos, os nomes descrevem uma história.
 - **Nome com 2 a 4 palavras** — preferir `user_should_have_margin` a `margin`.
@@ -90,8 +88,8 @@ Antes de apresentar qualquer alteração como pronta, conferir item a item contr
 - [ ] Nenhum comentário explicando código no novo ou alterado; só tech debt, refactoring, fix ou TODO.
 - [ ] Nomes descritivos de 2 a 4 palavras, sem abreviação, contando a história.
 - [ ] Públicas no topo, privadas pequenas no fim; nenhuma abstração artificial ou repasse.
-- [ ] Todo método privado novo ou alterado tem no máximo 5 linhas no corpo, contado linha a linha; nenhum passa do limite.
-- [ ] Nenhuma função privada chama outra função privada; privadas só são chamadas pelas públicas, que orquestram o fluxo.
+- [ ] Toda função nova ou alterada tem poucas linhas e uma responsabilidade clara contida no nome, com o corpo no mesmo nível de abstração do nome; privada idealmente com 3 ou 4 linhas, sem limite fixo quando quebrar criaria abstração artificial.
+- [ ] Nenhuma função é só repasse de chamada ou resultado; quem orquestra, pública ou privada, nomeia um passo que as chamadas sozinhas não explicam.
 - [ ] Nenhum `try/except` novo sem situação especial ou obrigatória.
 - [ ] Nenhum fallback novo sem pedido explícito: sem default em parâmetro, sem `or` de resgate, sem `.get()` com substituto; `.get()` só sem substituto, com `None` tipado e tratado, quando a ausência é caso real.
 - [ ] HTML/CSS/TS em BEM/OOCSS consistentes, sem seletor por ID, quando a tarefa tocou essas camadas.
