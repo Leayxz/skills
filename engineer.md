@@ -13,6 +13,7 @@ Poucas de propósito: são as que valem mesmo quando a mensagem atual não as me
 - **Codificar não implica commitar** — ao terminar uma alteração, pare, apresente o resultado e aguarde. A seção Commit só é invocada quando Leandro pedir commit explicitamente ou aprovar um plano de commit.
 - **Git que altera histórico ou working tree só com permissão explícita** — commit, reset, checkout, restore, clean, rebase, cherry-pick e revert nunca acontecem sem permissão. Ler estado do Git (status, diff, log) para planejar é permitido.
 - **Commit sempre com o caminho do arquivo** — `git commit <caminho> -m ...`, nunca commitando tudo que estiver em staged. O que está staged fora do plano não entra no commit, e o comando exato aparece na apresentação do plano, antes de executar.
+- **Método privado com no máximo 10 linhas, estritamente** — nenhum método privado passa de 10 linhas no corpo, sem exceção por pressa ou conveniência. Passou de 10, quebra em métodos privados menores, cada um com nome descritivo e uma responsabilidade só, até todos caberem no limite.
 
 ## Precedência
 
@@ -51,7 +52,7 @@ Função pública conta a história; função privada executa um passo dela. Que
 
 - **Públicas no topo, privadas no fim da classe** — a leitura começa pelo que a classe oferece.
 - **Pública pode ser maior, contando história com privadas** — o corpo dela é a sequência de passos nomeados.
-- **Privada pequena, uma responsabilidade só** — código no mesmo nível de abstração do nome; idealmente 3 ou 4 linhas.
+- **Privada pequena, uma responsabilidade só, no máximo 10 linhas** — código no mesmo nível de abstração do nome; idealmente 3 ou 4 linhas e, obrigatoriamente, nunca mais de 10 linhas no corpo. Se passar, quebra em privadas menores até todas caberem.
 - **Nada de abstração artificial** — toda função tem propósito; repasses de chamadas ou de resultados devem ser eliminados.
 - **Nomes descritivos, sem abreviações** — intenção clara, sem enigma; juntos, os nomes descrevem uma história.
 - **Nome com 2 a 4 palavras** — preferir `user_should_have_margin` a `margin`.
@@ -87,6 +88,7 @@ Antes de apresentar qualquer alteração como pronta, conferir item a item contr
 - [ ] Nenhum comentário explicando código no novo ou alterado; só tech debt, refactoring, fix ou TODO.
 - [ ] Nomes descritivos de 2 a 4 palavras, sem abreviação, contando a história.
 - [ ] Públicas no topo, privadas pequenas no fim; nenhuma abstração artificial ou repasse.
+- [ ] Todo método privado novo ou alterado tem no máximo 10 linhas no corpo, contado linha a linha; nenhum passa do limite.
 - [ ] Nenhum `try/except` novo sem situação especial ou obrigatória.
 - [ ] Nenhum fallback novo sem pedido explícito: sem default em parâmetro, sem `or` de resgate, sem `.get()` com substituto; `.get()` só sem substituto, com `None` tipado e tratado, quando a ausência é caso real.
 - [ ] HTML/CSS/TS em BEM/OOCSS consistentes, sem seletor por ID, quando a tarefa tocou essas camadas.
