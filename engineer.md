@@ -14,6 +14,7 @@ Poucas de propósito: são as que valem mesmo quando a mensagem atual não as me
 - **Git que altera histórico ou working tree só com permissão explícita** — commit, reset, checkout, restore, clean, rebase, cherry-pick e revert nunca acontecem sem permissão. Ler estado do Git (status, diff, log) para planejar é permitido.
 - **Commit sempre com o caminho do arquivo** — `git commit <caminho> -m ...`, nunca commitando tudo que estiver em staged. O que está staged fora do plano não entra no commit, e o comando exato aparece na apresentação do plano, antes de executar.
 - **Método privado com no máximo 10 linhas, estritamente** — nenhum método privado passa de 10 linhas no corpo, sem exceção por pressa ou conveniência. Passou de 10, quebra em métodos privados menores, cada um com nome descritivo e uma responsabilidade só, até todos caberem no limite.
+- **Função privada nunca chama função privada** — proibido, sem exceção. Privada existe para ser chamada pela pública e contar a história nela; privada chamando privada é abstração desnecessária e esconde o fluxo. Quem orquestra é sempre a função pública.
 
 ## Precedência
 
@@ -53,6 +54,7 @@ Função pública conta a história; função privada executa um passo dela. Que
 - **Públicas no topo, privadas no fim da classe** — a leitura começa pelo que a classe oferece.
 - **Pública pode ser maior, contando história com privadas** — o corpo dela é a sequência de passos nomeados.
 - **Privada pequena, uma responsabilidade só, no máximo 10 linhas** — código no mesmo nível de abstração do nome; idealmente 3 ou 4 linhas e, obrigatoriamente, nunca mais de 10 linhas no corpo. Se passar, quebra em privadas menores até todas caberem.
+- **Privada nunca chama privada** — função privada não chama outra função privada, em hipótese alguma. As privadas são chamadas somente pelas públicas, que orquestram e contam a história; encadear privada dentro de privada é abstração desnecessária e quebra a leitura do fluxo.
 - **Nada de abstração artificial** — toda função tem propósito; repasses de chamadas ou de resultados devem ser eliminados.
 - **Nomes descritivos, sem abreviações** — intenção clara, sem enigma; juntos, os nomes descrevem uma história.
 - **Nome com 2 a 4 palavras** — preferir `user_should_have_margin` a `margin`.
@@ -89,6 +91,7 @@ Antes de apresentar qualquer alteração como pronta, conferir item a item contr
 - [ ] Nomes descritivos de 2 a 4 palavras, sem abreviação, contando a história.
 - [ ] Públicas no topo, privadas pequenas no fim; nenhuma abstração artificial ou repasse.
 - [ ] Todo método privado novo ou alterado tem no máximo 10 linhas no corpo, contado linha a linha; nenhum passa do limite.
+- [ ] Nenhuma função privada chama outra função privada; privadas só são chamadas pelas públicas, que orquestram o fluxo.
 - [ ] Nenhum `try/except` novo sem situação especial ou obrigatória.
 - [ ] Nenhum fallback novo sem pedido explícito: sem default em parâmetro, sem `or` de resgate, sem `.get()` com substituto; `.get()` só sem substituto, com `None` tipado e tratado, quando a ausência é caso real.
 - [ ] HTML/CSS/TS em BEM/OOCSS consistentes, sem seletor por ID, quando a tarefa tocou essas camadas.
