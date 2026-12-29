@@ -77,6 +77,7 @@ As três camadas falam a mesma língua de classes, para mudar uma sem caçar as 
 
 - **HTML e CSS estruturados** — uso correto das tags de estruturação.
 - **Classes no padrão BEM e OOCSS** — em HTML, CSS e TS, consistentes entre si.
+- **`!important` proibido, nunca** — em nenhuma classe CSS, em hipótese alguma. É péssimo hábito e má prática; especificidade se resolve com estrutura de classes BEM/OOCSS correta, nunca forçando a cascata.
 - **Sem seletores por ID** — classe resolve; ID cria acoplamento que não se desfaz.
 
 ### Checklist de saída da codificação
@@ -92,7 +93,7 @@ Antes de apresentar qualquer alteração como pronta, conferir item a item contr
 - [ ] Nenhuma função é só repasse de chamada ou resultado; quem orquestra, pública ou privada, nomeia um passo que as chamadas sozinhas não explicam.
 - [ ] Nenhum `try/except` novo sem situação especial ou obrigatória.
 - [ ] Nenhum fallback novo sem pedido explícito: sem default em parâmetro, sem `or` de resgate, sem `.get()` com substituto; `.get()` só sem substituto, com `None` tipado e tratado, quando a ausência é caso real.
-- [ ] HTML/CSS/TS em BEM/OOCSS consistentes, sem seletor por ID, quando a tarefa tocou essas camadas.
+- [ ] HTML/CSS/TS em BEM/OOCSS consistentes, sem seletor por ID e sem nenhum `!important`, quando a tarefa tocou essas camadas.
 - [ ] Resultado apresentado e parado aqui: nenhum commit feito nem prometido sem pedido.
 
 ---
